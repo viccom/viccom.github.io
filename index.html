@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>与AI共进</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header"><div class="site-header-inner">
+  <a class="site-brand" href="index.html">与AI共进</a>
+  <nav class="site-nav">
+    <a href="index.html" class="active">主页</a>
+    <a href="categories.html">分类</a>
+    <a href="archives.html">归档</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <div class="banner" id="banner" aria-label="AI 持续发展与人类关系">
+    <div class="banner-track">
+      <div class="banner-slide active"><img src="assets/banner/banner-symbiosis.png" alt="共生：人类直觉与人工智能并行交织"></div>
+      <div class="banner-slide"><img src="assets/banner/banner-boundary.png" alt="边界：能力、能动性与责任的交界"></div>
+      <div class="banner-slide"><img src="assets/banner/banner-evolution.png" alt="演进：从人的意图出发持续生长"></div>
+      <button class="banner-btn prev" type="button" aria-label="上一张">‹</button>
+      <button class="banner-btn next" type="button" aria-label="下一张">›</button>
+      <div class="banner-dots">
+        <button class="banner-dot active" type="button" aria-label="第 1 张"></button>
+        <button class="banner-dot" type="button" aria-label="第 2 张"></button>
+        <button class="banner-dot" type="button" aria-label="第 3 张"></button>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><h2>最新文章</h2><a href="archives.html">查看全部 →</a></div>
+    <div class="post-list">
+      <article class="post-card">
+        <div class="post-meta"><span class="badge">软件工程</span><span>2026-12-31</span><span>约 16 分钟阅读</span></div>
+        <h3><a href="posts/addy-osmani-two-years/index.html">Addy Osmani：软件工程的未来两年</a></h3>
+        <p class="post-summary">五个关键问题、两种截然不同的情景，以及面向初级与高级开发者的行动指南。</p>
+        <a class="read-more" href="posts/addy-osmani-two-years/index.html">开始阅读 →</a>
+      </article>
+      <article class="post-card">
+        <div class="post-meta"><span class="badge">软件工程 3.0</span><span>2026-03-17</span><span>约 7 分钟阅读</span></div>
+        <h3><a href="posts/se3-foundations-4-learning-theory/index.html">软件工程3.0的理论基础 (4)——学习理论</a></h3>
+        <p class="post-summary">机器学习、RLHF、强化学习与分布式认知：软件工程3.0能力增长的动力引擎。</p>
+        <a class="read-more" href="posts/se3-foundations-4-learning-theory/index.html">开始阅读 →</a>
+      </article>
+      <article class="post-card">
+        <div class="post-meta"><span class="badge">软件工程 3.0</span><span>2026-03-12</span><span>约 6 分钟阅读</span></div>
+        <h3><a href="posts/se3-foundations-3-complexity-science/index.html">软件工程3.0的理论基础 (3)——复杂性科学</a></h3>
+        <p class="post-summary">软件是复杂自适应系统：从控制步骤转向培育涌现，从规避风险转向设计反脆弱。</p>
+        <a class="read-more" href="posts/se3-foundations-3-complexity-science/index.html">开始阅读 →</a>
+      </article>
+      <article class="post-card">
+        <div class="post-meta"><span class="badge">软件工程 3.0</span><span>2026-03-10</span><span>约 6 分钟阅读</span></div>
+        <h3><a href="posts/se3-foundations-2-cybernetics/index.html">软件工程3.0的理论基础 (2)——控制论</a></h3>
+        <p class="post-summary">从一阶到二阶控制：多级反馈闭环为何是软件工程3.0质量的结构性保证。</p>
+        <a class="read-more" href="posts/se3-foundations-2-cybernetics/index.html">开始阅读 →</a>
+      </article>
+      <article class="post-card">
+        <div class="post-meta"><span class="badge">软件工程 3.0</span><span>2026-03-05</span><span>约 7 分钟阅读</span></div>
+        <h3><a href="posts/se3-foundations-1-information-theory/index.html">软件工程3.0的理论基础 (1)——信息论</a></h3>
+        <p class="post-summary">软件工程本质是一场持续的降熵过程：信息论如何解释意图转化、知识图谱与智能体决策。</p>
+        <a class="read-more" href="posts/se3-foundations-1-information-theory/index.html">开始阅读 →</a>
+      </article>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">与AI共进</footer>
+
+<script>
+(function () {
+  var box = document.getElementById('banner');
+  var slides = Array.prototype.slice.call(box.querySelectorAll('.banner-slide'));
+  var dots = Array.prototype.slice.call(box.querySelectorAll('.banner-dot'));
+  var i = 0, timer = null;
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    dots.forEach(function (d, k) { d.classList.toggle('active', k === i); });
+  }
+  function start() { if (!timer) timer = setInterval(function () { show(i + 1); }, 5000); }
+  function stop() { clearInterval(timer); timer = null; }
+  box.querySelector('.prev').addEventListener('click', function () { show(i - 1); start(); });
+  box.querySelector('.next').addEventListener('click', function () { show(i + 1); start(); });
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); start(); }); });
+  var x0 = null;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (x0 !== null) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); }
+    x0 = null; start();
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  start();
+})();
+</script>
+</body>
+</html>
