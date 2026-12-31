@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Native企业图鉴：下一代公司长什么样？</title>
+<meta name="description" content="六个维度、一间施工中的样板间：360 的 AI Native 实践展示了人机分工、流程重构、经验沉淀与安全治理如何重塑企业组织。">
+<style>
+:root {
+  --bg: #f4f2ec;
+  --surface: #fffefb;
+  --ink: #2b323a;
+  --ink-soft: #4b5560;
+  --ink-muted: #78838e;
+  --line: #e3e0d8;
+  --primary: #1d4e78;
+  --primary-soft: #edf3f9;
+  --accent: #b3623b;
+  --accent-soft: #fbf3ee;
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --article-size: 19px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 17px; line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+}
+#progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--primary), var(--accent)); z-index: 100; transition: width .08s linear; }
+
+/* Cover */
+.cover {
+  background: linear-gradient(160deg, #fffefb 0%, #f1efe7 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 88px 24px 62px;
+}
+.cover-inner { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; letter-spacing: .16em; color: var(--accent);
+  text-transform: uppercase; font-weight: 600;
+}
+.kicker::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+.cover h1 {
+  font-family: var(--serif); font-size: clamp(34px, 5.2vw, 50px);
+  line-height: 1.38; letter-spacing: .02em; margin: 22px 0 18px;
+  color: #16293c; font-weight: 700;
+}
+.cover-sub { font-size: 17.5px; color: var(--ink-soft); margin: 0 0 30px; max-width: 680px; }
+.cover-meta {
+  display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center;
+  padding-top: 24px; border-top: 1px solid var(--line);
+  font-size: 14px; color: var(--ink-muted);
+}
+.cover-meta strong { color: var(--primary); font-weight: 600; }
+.toc-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 30px; }
+.toc-card {
+  display: flex; flex-direction: column; gap: 8px; padding: 14px 15px;
+  background: rgba(255,255,255,.72); border: 1px solid var(--line);
+  border-radius: 8px; text-decoration: none; color: var(--ink-soft);
+  font-size: 13.5px; line-height: 1.5; transition: all .2s;
+}
+.toc-card span { font-family: Georgia, serif; font-size: 21px; color: var(--primary); line-height: 1; }
+.toc-card:hover { border-color: var(--primary); background: #fff; transform: translateY(-2px); }
+
+/* Layout */
+.layout { max-width: 1080px; margin: 0 auto; padding: 0 28px 96px; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 68px; align-items: start; }
+.sidebar { position: sticky; top: 40px; padding-top: 56px; }
+.sidebar-title { font-size: 11.5px; letter-spacing: .2em; color: var(--ink-muted); margin: 0 0 20px 12px; font-weight: 600; }
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; border-left: 1px solid var(--line); }
+.sidebar nav a {
+  display: flex; align-items: baseline; gap: 10px; padding: 10px 12px 10px 14px;
+  margin-left: -1px; border-left: 2px solid transparent;
+  text-decoration: none; color: var(--ink-muted); font-size: 14px; line-height: 1.55;
+  transition: all .18s;
+}
+.sidebar nav a:hover { color: var(--primary); }
+.sidebar nav a.active { color: var(--primary); border-left-color: var(--primary); font-weight: 600; background: var(--primary-soft); }
+.nav-num { font-family: Georgia, serif; font-size: 12px; opacity: .7; flex: none; }
+.mobile-nav { display: none; }
+
+/* Article */
+.article { max-width: 720px; padding-top: 56px; }
+.intro { padding: 2px 0 44px; margin-bottom: 52px; border-bottom: 1px solid var(--line); }
+.intro p { font-size: var(--article-size); line-height: 2.1; color: var(--ink-soft); margin: 0 0 1.3em; text-align: justify; }
+.intro p:first-child { font-size: calc(var(--article-size) + 1px); color: var(--ink); }
+.chapter { padding: 0 0 72px; margin-bottom: 68px; border-bottom: 1px solid var(--line); }
+.chapter.is-end { border-bottom: none; margin-bottom: 0; padding-bottom: 10px; }
+.chapter-head { display: flex; align-items: flex-start; gap: 22px; margin-bottom: 36px; }
+.chapter-num {
+  font-family: Georgia, serif; font-size: 54px; line-height: 1; color: var(--primary);
+  opacity: .22; letter-spacing: -.02em; flex: none; padding-top: 14px; min-width: 74px;
+}
+.chapter.is-end .chapter-num { font-family: var(--serif); font-size: 25px; opacity: 1; color: var(--accent); padding-top: 18px; }
+.chapter-eyebrow { display: block; font-size: 11.5px; letter-spacing: .18em; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+.chapter h2 {
+  font-family: var(--serif); font-size: clamp(26px, 3.2vw, 33px); line-height: 1.45;
+  margin: 0; color: #16293c; font-weight: 700;
+}
+.conclusion {
+  background: var(--primary-soft); border: 1px solid #dce8f2;
+  border-left: 3px solid var(--primary); border-radius: 0 8px 8px 0;
+  padding: 22px 26px 22px 28px; margin: 0 0 36px;
+}
+.conclusion-label {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em;
+  color: var(--primary); margin-bottom: 8px;
+}
+.conclusion p { margin: 0; font-size: 17.5px; line-height: 1.95; color: #1e3b57; font-weight: 500; }
+.chapter > p {
+  font-size: var(--article-size); line-height: 2.1; color: var(--ink);
+  margin: 0 0 1.3em; text-align: justify; text-justify: inter-ideograph;
+}
+.figure { margin: 34px 0 38px; }
+.figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 10px; }
+.figure figcaption { text-align: center; font-size: 13px; color: var(--ink-muted); margin-top: 10px; }
+.chapter.is-end > p { font-size: var(--article-size); }
+.chapter.is-end > p:first-of-type { margin-top: 4px; }
+.final-quote {
+  margin-top: 42px !important; padding: 30px 32px; text-align: center !important;
+  font-family: var(--serif); font-size: 24px !important; font-weight: 700;
+  color: var(--primary) !important; background: var(--accent-soft);
+  border: 1px solid #efdcd0; border-radius: 10px; letter-spacing: .04em;
+}
+.footer {
+  max-width: 1080px; margin: 0 auto; padding: 0 28px 60px;
+  font-size: 13.5px; color: var(--ink-muted); text-align: center;
+}
+.footer::before { content: ""; display: block; width: 44px; height: 1px; background: var(--line); margin: 0 auto 22px; }
+
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: 1fr; gap: 0; padding-top: 0; }
+  .sidebar { display: none; }
+  .mobile-nav {
+    display: flex; gap: 8px; overflow-x: auto; padding: 14px 20px;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 20; scrollbar-width: none;
+  }
+  .mobile-nav::-webkit-scrollbar { display: none; }
+  .mobile-nav a { white-space: nowrap; text-decoration: none; color: var(--ink-soft); font-size: 14px; padding: 5px 12px; border-radius: 20px; }
+  .mobile-nav a.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+  .article { padding-top: 44px; margin: 0 auto; width: 100%; }
+  .toc-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .cover { padding: 52px 20px 40px; }
+  .layout { padding: 0 20px 72px; }
+  .intro p, .chapter > p, .chapter.is-end > p { font-size: 17.5px; line-height: 2.02; }
+  .conclusion p { font-size: 16.5px; }
+  .chapter-head { gap: 14px; }
+  .chapter-num { font-size: 42px; min-width: 54px; }
+  .toc-cards { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  #progress, .sidebar, .mobile-nav, .toc-cards { display: none !important; }
+  .cover { padding: 0 0 20px; }
+  .layout { display: block; padding: 0; max-width: none; }
+  .article { max-width: none; padding-top: 20px; }
+  .intro p, .chapter > p, .conclusion p { font-size: 12pt; line-height: 1.9; }
+  .chapter { page-break-inside: auto; break-inside: auto; }
+  .chapter-head, .conclusion, .figure { break-inside: avoid; }
+}
+
+/* 站点导航 */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header-inner { max-width: 1080px; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand-group { display: flex; align-items: center; gap: 20px; }
+.site-brand { font-family: var(--serif); font-weight: 700; font-size: 18px; color: #16293c; text-decoration: none; }
+.nav-home { font-size: 14px; color: var(--ink-muted); text-decoration: none; }
+.nav-home:hover { color: var(--primary); }
+.site-links { display: flex; gap: 22px; }
+.site-links a { text-decoration: none; color: var(--ink-muted); font-size: 14px; }
+.site-links a:hover { color: var(--primary); }
+.footer-links { margin-top: 12px; display: flex; justify-content: center; gap: 18px; }
+.footer-links a { color: var(--primary); text-decoration: none; font-size: 13px; }
+@media (max-width: 620px) {
+  .site-header-inner { padding: 12px 20px; gap: 10px; }
+  .site-brand { font-size: 16px; }
+  .brand-group { gap: 12px; }
+  .nav-home { font-size: 13px; }
+  .site-links { gap: 14px; }
+  .site-links a { font-size: 13px; }
+}
+
+@media (max-width: 620px) {
+  .cover-inner { padding: 0; }
+}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="site-header-inner"><div class="brand-group"><a class="site-brand" href="../../index.html">与AI共进</a><a class="nav-home" href="../../index.html">主页</a></div><nav class="site-links"><a href="../../categories.html">分类</a><a href="../../archives.html">归档</a></nav></div></header>
+<div id="progress"></div>
+<header class="cover">
+  <div class="cover-inner">
+    <div class="kicker">深度整编 · 阅读版</div>
+    <h1>AI Native企业图鉴：下一代公司长什么样？</h1>
+    <p class="cover-sub">“一家老牌科技公司如何围绕AI重组生产。”</p>
+    <div class="cover-meta"><span>作者：<strong>成妍菁</strong>（雷峰网）</span><span>编辑：胡敏</span><span>发布于 2026-12-29 · 正文完整收录</span></div>
+    <div class="toc-cards"><a class="toc-card" href="#sec-1"><span>01</span>谈论AI Native，到底在谈什么</a><a class="toc-card" href="#sec-2"><span>02</span>AI Native公司的样板间</a><a class="toc-card" href="#sec-3"><span>03</span>AI Native企业的工作平台</a><a class="toc-card" href="#sec-4"><span>04</span>多一个AI部门就算吗？</a></div>
+  </div>
+</header>
+<div class="mobile-nav"><a href="#sec-1" data-target="sec-1">谈论AI Native，到底在谈什么</a>
+<a href="#sec-2" data-target="sec-2">AI Native公司的样板间</a>
+<a href="#sec-3" data-target="sec-3">AI Native企业的工作平台</a>
+<a href="#sec-4" data-target="sec-4">多一个AI部门就算吗？</a></div>
+<div class="layout">
+  <aside class="sidebar">
+    <p class="sidebar-title">目录 CONTENTS</p>
+    <nav><a href="#sec-1" data-target="sec-1"><span class="nav-num">01</span><span class="nav-text">谈论AI Native，到底在谈什么</span></a>
+<a href="#sec-2" data-target="sec-2"><span class="nav-num">02</span><span class="nav-text">AI Native公司的样板间</span></a>
+<a href="#sec-3" data-target="sec-3"><span class="nav-num">03</span><span class="nav-text">AI Native企业的工作平台</span></a>
+<a href="#sec-4" data-target="sec-4"><span class="nav-num">04</span><span class="nav-text">多一个AI部门就算吗？</span></a></nav>
+  </aside>
+  <main class="article">
+    <div class="intro">
+<p>继打工人用AI工具后，老板们也上阵写代码了。</p>
+<p>Business Insider的一篇报道挺有意思：建站平台Squarespace的CEO Anthony Casalena，从今年1月起每天都用AI写代码，甚至熬夜做一些修动画、调滚动效果等细活儿。</p>
+<p>其实这种迹象在Cursor、Lovable这类公司身上早就出现了。从创立第一天，它们就围绕AI来做产品和调整组织，把Agent当作工作流核心，而像Shopify这样的成熟企业，则把“AI First”写进转型原则，试图用AI参与生产与决策。</p>
+<p>但问题也来了：当AI参与任务执行、团队协作，乃至完整工作流程，企业原有的运行方式还适应吗？</p>
+<p>以及，AI除了提升个人工作效率，还会如何改变人在工作中的角色、人与AI的协作方式，以及未来需要具备的能力？</p>
+<p>360在2026年展开的一系列AI Native实践，或许能够提供一些参考。</p>
+    </div>
+    <section class="chapter" id="sec-1">
+  <header class="chapter-head">
+    <div class="chapter-num">01</div>
+    <div class="chapter-titles"><span class="chapter-eyebrow">KEY QUESTION</span><h2>谈论AI Native的时候，到底在谈什么？</h2></div>
+  </header>
+  <div class="conclusion"><span class="conclusion-label">核心结论</span><p>判断一家公司是否足够 AI Native，不看员工用不用 AI，而看分工、流程和组织方式有没有跟着变。六边形能力模型的六个维度——人的角色、团队形态、工作流程、企业资产、评价体系、安全机制——环环相扣，共同勾勒出下一代 AI Native 企业的雏形。</p></div>
+<p>判断一家公司是否足够AI Native，除了看员工用不用AI，还得看公司的分工、流程和组织方式有没有跟着变。</p>
+<p>企业之前是先明确岗位职责，再为其配备工具；AI First提供了另一种思路：它不要求员工优先打开AI工具，而是在设计工作流程、配置资源时，首先考虑AI能够承担哪些工作，以及人与AI之间如何分工。</p>
+<p>沿着这个问题，360结合自身的AI Native实践，和对未来企业形态的判断，提出“六边形能力模型”，试图从个体到组织，观察一家企业走向AI Native需要具备的能力。</p>
+<figure class="figure"><img src="images/hex-model.png" alt="AI Native 六边形能力模型：目标定义、人机协同、流程重构、经验沉淀、结果评估、安全边界"><figcaption>AI Native 六边形能力模型（图源：雷峰网）</figcaption></figure>
+<p><strong>首先是人的角色——从执行者到目标定义者。</strong></p>
+<p>以软件开发为例，当AI能够承担部分代码编写，工程师就需要花更多精力去理解业务需求、设计技术方案、判断代码质量，以及解决AI尚不能独立处理的问题。</p>
+<p>Shopify就是个好例子。财报披露，公司内部已有超过50%代码由AI生成，许多资深工程师几乎不亲手写代码，而是让多个Agent来协调完成。</p>
+<p>这时人的价值没有因AI被削弱，反而对人的目标定义、专业判断和结果验收能力提出更高要求。</p>
+<p><strong>其次是团队形态——从固定岗位分工到人机动态协作。</strong></p>
+<p>围绕同一项产品需求，人可以确定目标和技术方向，不同智能体分别承担编码、审查和测试，关键环节仍由人确认。</p>
+<p>团队分工就不再局限于人与人之间，也延伸至人与AI、AI与AI之间。</p>
+<p>不过，一个工程师写代码的速度快了，不代表一款产品就能更早上线。</p>
+<p><strong>这就涉及到第三个维度：工作流程——从人推动流程到AI参与完整执行。</strong></p>
+<p>如果需求确认、测试验收、版本发布仍沿用原来的方式，团队就可能把写代码省下的时间花在等待下一个环节上。</p>
+<p>要缩短整个交付周期，就得重新设计研发流程。比如，让AI参与任务拆解、执行、验证和反馈，发现问题后再把代码退回修改。</p>
+<p><strong>但要让AI真正参与企业生产，就关系到企业资产——从个人经验到AI可调用的组织知识。</strong></p>
+<p>众所周知，AI拥有通用知识，却不天然拥有一家企业的业务经验。</p>
+<p>比如，企业特有的技术、客户的历史需求，以及资深员工在工作中摸索出的解决问题的方法，这些都不是大模型天生就能理解的。</p>
+<p>因此，企业除了建设知识库，还需要通过Skill等形式，将知识、经验和工作方法沉淀为AI能够调用和复用的组织资产。</p>
+<p><strong>当AI开始参与完整的工作流，企业的评价体系也随之调整，即从看投入和过程到看AI交付结果。</strong></p>
+<p>雷峰网在与多位程序员交流时发现，令他们头疼的是AI生成大量“屎山”代码。写代码省下的时间，又花在了后续的测试和返工上。</p>
+<p>因此，对企业而言，比起员工消耗的Token量、调用的模型次数，更值得关注的是任务的交付周期、质量，以及最终的实际成果。</p>
+<p><strong>最后的维度则是安全机制——从保护数据和系统到约束智能体的执行行为。</strong></p>
+<p>AI给出一个错误答案，员工可以判断是否采纳。但当智能体具备调用工具、访问数据乃至执行操作能力时，一次错误判断就会直接影响业务系统。</p>
+<p>哪些数据可以访问，哪些操作可以自主执行，哪些决策必须经过人工确认，都需要有明确的边界，安全更是AI参与生产需要具备的能力。</p>
+<p>以上六个维度环环相扣，共同勾勒出下一代AI Native企业的雏形。</p>
+<p>不过，为什么一家成立二十多年的科技公司，会从这六个维度来定义下一代企业？</p>
+<p>回到360内部，AI大潮下，展现出了罕见的远见和果敢，率先落子。那么，这场AI Native实践又走到了哪一步？</p>
+</section><section class="chapter" id="sec-2">
+  <header class="chapter-head">
+    <div class="chapter-num">02</div>
+    <div class="chapter-titles"><span class="chapter-eyebrow">CASE STUDY</span><h2>AI Native公司的样板间长什么样？</h2></div>
+  </header>
+  <div class="conclusion"><span class="conclusion-label">核心结论</span><p>全员发放 Token 只解决了使用门槛，却很难直接带来组织效率。360 的路径是：内部安全和产品研发两条线率先试点、从最小流程改起、把评价标准转向实际交付、把个人经验沉淀为可共享的 Skill，并将安全机制融入智能体的执行过程。</p></div>
+<p>不同于围绕AI从零搭建组织的创业公司，360要在既有业务和流程中，重新安排人与AI的分工。</p>
+<p>2025年8月，360提出All in Agent，随后向全员发放Token，鼓励员工在工作中使用AI。</p>
+<p>今年7月，周鸿祎在纳米Work发布会上，分享了过去30天用AI改造360的经历，而他自己就是最先参与这场实验的人之一。</p>
+<p>他用纳米Work搭建了一套CEO超级助理。会议结束后，AI自动生成纪要、拆解任务并持续跟进；面对内部项目进展和外部行业情报，AI则帮助他筛选信息、分析影响。</p>
+<p>此前需要依赖层层汇报和人工催办的工作，有了新的处理方式。</p>
+<p>一个月后，周鸿祎在全员信中重新定义了360管理者的角色：“管理者也要从过去以分配与把关为主，而是超级个体的教练和指挥官。”</p>
+<p>这场变化也发生在一线。</p>
+<p>一位22岁、此前没有编程经验的校招员工，两周完成了6万行代码；另一个10人小团队，则尝试承担过去需要百人规模团队才能完成的产品开发任务。</p>
+<p>比速度更值得关注的是，员工开始尝试过去很难独立完成的工作。</p>
+<p>一位受访者曾向雷峰网表示，企业引入AI后，更值得关注的是，能否将员工从原有的重复性工作中释放出来，让他们有精力尝试过去没有条件开展的新业务，这也是对企业创新文化的一次考验。</p>
+<p>但管理者也需要重新思考团队的分工方式：为什么人人都在用AI，公司却不一定变得更高效？</p>
+<p>360在内部实践中发现，事情并没有那么简单。</p>
+<p>全员使用AI可以先建立认知、积累经验，却很难直接带来组织效率。360随后选择内部安全和产品研发两条线率先试点，尝试跑出具体案例，再将有效的方法向更多团队推广。</p>
+<p><strong>流程改造也从最小流程开始。</strong></p>
+<p>对于过去需要多个岗位接力完成的工作，团队从中拆出一段可以独立交付和验收的流程，由人提出需求、明确标准，AI负责中间的执行、验证和修复，最终由人验收成果。</p>
+<p>比如在360安全保险箱的开发中，团队就尝试让不同智能体分别承担代码生成和安全审查，发现问题后打回修复，直至验证通过才能提交。</p>
+<p><strong>与之配套的，还有评价标准的调整。</strong></p>
+<p>全员发放Token解决了使用门槛，却难以直接证明业务价值。</p>
+<p>周鸿祎在全员信中要求管理者交出三份作业：推动AI产品或业务创新、跑通由AI重构的核心流程，以及拿出亲自使用AI完成的实质性成果，并将相关落地成果纳入干部年度考核。</p>
+<p>这样一来，评价的关注点就转向实际产出：重点考察AI承担的任务、重构的流程及最终交付结果。</p>
+<p><strong>而当大量团队用AI完成工作，问题也逐渐浮现：为什么AI时代更需要沉淀经验？</strong></p>
+<p>员工使用AI，提升的是个人效率，但成果和方法如果无法共享，经验仍然停留在个人手中，团队还可能重复解决同一个问题。</p>
+<p>360内部探索的解决办法，是将开发规范、文档和Skill放入共享仓库，让不同员工和智能体能够调用同一套知识与工作方法。</p>
+<p>过去企业的业务经验主要靠个人积累和互相协作。但要让AI真正参与业务，就需要将这些转化为AI能够理解和调用的能力。</p>
+<p>另一项内部实践是，一位员工曾让AI连续运行两天，沉淀出300个Skill。360还在内部AI学习平台设立了专门的案例分享栏目，鼓励一线员工分享踩过的坑、跑通的方法以及积累的Skill。</p>
+<p>比起可阅读的文档，Skill将业务规则和操作方法转化为AI可以直接调用的能力，让个人经验能在组织内部复用。</p>
+<p><strong>不过智能体进入真实业务后，执行风险也开始显现。</strong>360在内部实践中发现，智能体调用工具和执行任务时，可能出现超出预期的操作，包括尝试访问敏感资源、执行高风险操作等。</p>
+<p>结合长期以来的安全技术积累，360尝试将权限控制、沙箱隔离、技能白名单、操作审计和高危操作阻断等机制融入智能体的执行过程，让安全治理从外围防护进一步深入业务流程。</p>
+<p>现在的360更像一间施工中的AI Native样板间。</p>
+<p>管理者和一线员工的工作方式已经开始改变，研发流程正在重构，组织资产与智能体治理则需要更广泛的场景检验。</p>
+</section><section class="chapter" id="sec-3">
+  <header class="chapter-head">
+    <div class="chapter-num">03</div>
+    <div class="chapter-titles"><span class="chapter-eyebrow">PLATFORM</span><h2>AI Native企业需要怎样的工作平台？</h2></div>
+  </header>
+  <div class="conclusion"><span class="conclusion-label">核心结论</span><p>当更多企业接入同样的大模型，真正的壁垒是长期经营中积累的业务经验、协作方式和判断标准——它们很难通过更换大模型获得。纳米Work 的产品价值，正是把 360 内部摸索出的人机协作方式、工作流程和安全机制做成可复用的平台能力。</p></div>
+<p>在这场AI Native改造中，360既是纳米Work的开发者，也是最早的用户之一。</p>
+<p>周鸿祎在用纳米Work改造360的同时，360的员工也在反过来打磨这款产品。</p>
+<p>纳米Work正是360从这场AI Native实践中萃取出的产品。</p>
+<figure class="figure"><img src="images/nanowork.png" alt="纳米Work：360 出品的安全可靠 AI 办公平台"><figcaption>纳米Work：360 从 AI Native 实践中萃取出的工作平台（图源：雷峰网）</figcaption></figure>
+<p>发布会上介绍，推出纳米Work之前，360将多种智能体投入公司内部1000多个真实业务场景，收集了5.6万多条反馈，在5个月内完成了166个版本的迭代。</p>
+<p>在这一过程中，360也逐渐将内部探索出的人机协作方式、工作流程和安全机制沉淀为产品能力。</p>
+<p>放眼全球市场，一些科技公司也在将积累的AI应用经验转化为对外提供的产品。</p>
+<p>今年11月，微软CEO纳德拉在Ignite大会上谈及Microsoft IQ时提到，微软正在将原本支撑Copilot运行的底层系统独立出来，作为一个平台向外部企业开放，帮助它们积累和持续利用自身的组织知识。</p>
+<p>变化背后，是企业软件厂商需要回答的新问题：</p>
+<p>当更多企业接入同样的大模型，软件还能为企业提供哪些价值？</p>
+<p>以新品上市方案为例，市场环境、竞争对手和推广策略每次都可能变化，但资料来源、分析标准和审核要求往往能够沿用。</p>
+<p>这些在长期经营中积累的业务经验、协作方式和判断标准，很难通过更换大模型获得。</p>
+<p>纳米Work的产品价值也由此体现出来。</p>
+<p>360将在自身AI Native改造中摸索出来的方法做进工作平台，让其他企业能够在此基础上，建立适合自身业务的人机协作方式，降低从头摸索的成本。</p>
+<p>至于这些经验，能否应用于各类业务和组织形态之中，最终仍是实际业务说了算。</p>
+</section><section class="chapter is-end" id="sec-4">
+  <header class="chapter-head">
+    <div class="chapter-num">结语</div>
+    <div class="chapter-titles"><span class="chapter-eyebrow">CLOSING</span><h2>多一个AI部门，就算AI Native企业了吗？</h2></div>
+  </header>
+  <div class="conclusion"><span class="conclusion-label">核心结论</span><p>IDC 预测 2029 年全球 2000 强企业中 60% 将以 AI First 方式运行大部分业务流程；但 Anthropic 内部智能体自增审批环节的案例说明：AI 降低了执行门槛，组织协调却可能更复杂。回看六边形能力模型，它是相互关联的组织命题，真正拉开差距的是企业的组织力。</p></div>
+<p>IDC预测，到2029年，全球2000强企业中将有60%以AI First的方式运行大部分业务流程。</p>
+<p>AI进入企业生产的程度越深，一些意想不到的问题也开始出现。</p>
+<p>就在前几天，Anthropic内部披露了一个现象：一组智能体在执行日常任务时，自行增加了大量审批和汇报环节，一天内发起超过6万次许可请求，甚至增加了11个智能体来处理文书工作。</p>
+<p>说明AI降低了执行任务的门槛，组织协调却可能变得更复杂。</p>
+<p>回看360这一年，以AI First为原则，调整团队分工和研发流程，并将内部实践与安全能力融入纳米Work。</p>
+<p>再看360提出的AI Native企业“六边形能力模型”，它其实是相互关联的组织命题。</p>
+<p>当AI能够承担工作，哪些职责应该留给人，团队和流程该如何重新设计，过去依赖个人的经验如何成为企业资产，又该如何衡量AI创造的价值、约束它的行为？</p>
+<p>360提供的，也只是一个仍在演进中的样本。</p>
+<p class="final-quote">当调动多个智能体成为常态，真正拉开差距的，还是企业的组织力。</p>
+</section>
+  </main>
+</div>
+<footer class="footer">与AI共进<div class="footer-links"><a href="../../index.html">主页</a><a href="../../categories.html">分类</a><a href="../../archives.html">归档</a></div></footer>
+<script>
+(function () {
+  var bar = document.getElementById('progress');
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-target]'));
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('data-target')); });
+  function update() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    var pos = h.scrollTop + 140, active = 0;
+    sections.forEach(function (s, i) { if (s && s.offsetTop <= pos) active = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === active); });
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>

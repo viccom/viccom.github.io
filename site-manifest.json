@@ -13,7 +13,7 @@
   },
   "categories": [
     { "key": "se3", "name": "软件工程 3.0", "count": 4 },
-    { "key": "se", "name": "软件工程", "count": 1 }
+    { "key": "se", "name": "软件工程", "count": 2 }
   ],
   "posts": [
     {
@@ -23,6 +23,14 @@
       "category": "se",
       "minutes": 16,
       "summary": "五个关键问题、两种截然不同的情景，以及面向初级与高级开发者的行动指南。"
+    },
+    {
+      "slug": "ai-native-enterprise-guide",
+      "title": "AI Native企业图鉴：下一代公司长什么样？",
+      "date": "2026-12-29",
+      "category": "se",
+      "minutes": 13,
+      "summary": "六个维度、一间施工中的样板间：360 的 AI Native 实践展示了人机分工、流程重构、经验沉淀与安全治理如何重塑企业组织。"
     },
     {
       "slug": "se3-foundations-4-learning-theory",
