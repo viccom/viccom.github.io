@@ -88,6 +88,9 @@
   box.querySelector('.prev').addEventListener('click', function () { show(i - 1); start(); });
   box.querySelector('.next').addEventListener('click', function () { show(i + 1); start(); });
   dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); start(); }); });
+  var LIMIT = 10;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.post-list .post-card'));
+  cards.forEach(function (c, k) { if (k >= LIMIT) c.hidden = true; });
   var x0 = null;
   box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
   box.addEventListener('touchend', function (e) {

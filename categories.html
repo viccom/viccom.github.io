@@ -19,23 +19,63 @@
 
 <div class="wrap">
   <section class="section">
-    <div class="section-head"><h2>分类</h2></div>
+    <div class="section-head"><h2>分类</h2><span class="section-total">共 5 篇文章 · 2 个分类</span></div>
+    <div class="filter-bar" id="filters">
+      <button class="filter-item active" type="button" data-key="se3">软件工程 3.0 <span class="cat-count">4</span></button>
+      <button class="filter-item" type="button" data-key="se">软件工程 <span class="cat-count">1</span></button>
+    </div>
 
-    <div class="cat-group">
-      <h3 class="cat-group-title">软件工程 3.0 <span class="cat-count">4</span></h3>
+    <div class="list-group active" data-group="se3">
       <div class="archive-row"><span class="archive-date">03-17</span><a class="archive-title" href="posts/se3-foundations-4-learning-theory/index.html">软件工程3.0的理论基础 (4)——学习理论</a><span class="badge">2026</span></div>
       <div class="archive-row"><span class="archive-date">03-12</span><a class="archive-title" href="posts/se3-foundations-3-complexity-science/index.html">软件工程3.0的理论基础 (3)——复杂性科学</a><span class="badge">2026</span></div>
       <div class="archive-row"><span class="archive-date">03-10</span><a class="archive-title" href="posts/se3-foundations-2-cybernetics/index.html">软件工程3.0的理论基础 (2)——控制论</a><span class="badge">2026</span></div>
       <div class="archive-row"><span class="archive-date">03-05</span><a class="archive-title" href="posts/se3-foundations-1-information-theory/index.html">软件工程3.0的理论基础 (1)——信息论</a><span class="badge">2026</span></div>
     </div>
 
-    <div class="cat-group">
-      <h3 class="cat-group-title">软件工程 <span class="cat-count">1</span></h3>
+    <div class="list-group" data-group="se">
       <div class="archive-row"><span class="archive-date">12-31</span><a class="archive-title" href="posts/addy-osmani-two-years/index.html">Addy Osmani：软件工程的未来两年</a><span class="badge">2026</span></div>
     </div>
+
+    <button class="more-btn" id="more-btn" type="button" hidden>显示更多</button>
   </section>
 </div>
 
 <footer class="site-footer">与AI共进</footer>
+<script>
+(function () {
+  var LIMIT = 20;
+  var filters = Array.prototype.slice.call(document.querySelectorAll('.filter-item'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.list-group'));
+  var more = document.getElementById('more-btn');
+  var current = null;
+  function apply(key) {
+    current = key;
+    groups.forEach(function (g) {
+      var active = g.getAttribute('data-group') === key;
+      g.classList.toggle('active', active);
+      if (active) {
+        var rows = g.querySelectorAll('.archive-row');
+        Array.prototype.forEach.call(rows, function (r, i) { r.hidden = i >= LIMIT; });
+        more.hidden = rows.length <= LIMIT;
+        more.textContent = '显示更多（还有 ' + Math.max(0, rows.length - LIMIT) + ' 篇）';
+      }
+    });
+  }
+  filters.forEach(function (b) {
+    b.addEventListener('click', function () {
+      filters.forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      apply(b.getAttribute('data-key'));
+    });
+  });
+  more.addEventListener('click', function () {
+    var g = groups.filter(function (x) { return x.classList.contains('active'); })[0];
+    if (!g) return;
+    Array.prototype.forEach.call(g.querySelectorAll('.archive-row'), function (r) { r.hidden = false; });
+    more.hidden = true;
+  });
+  apply(filters[0].getAttribute('data-key'));
+})();
+</script>
 </body>
 </html>

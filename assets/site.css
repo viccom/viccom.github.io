@@ -126,3 +126,31 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .banner-slide { transition: none; }
 }
+
+/* 分类 / 归档：索引筛选与限量展开 */
+.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+.filter-item {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  cursor: pointer; color: var(--ink-soft); font-size: 14.5px; font-family: var(--sans);
+  transition: all .18s;
+}
+.filter-item:hover { border-color: var(--primary); }
+.filter-item.active { background: #edf3f9; border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.filter-item .cat-count { font-family: Georgia, serif; font-size: 12.5px; color: var(--primary); background: rgba(29,78,120,.08); padding: 1px 8px; border-radius: 10px; }
+.list-group { display: none; }
+.list-group.active { display: block; }
+.month-title { font-family: var(--serif); font-size: 16px; color: var(--ink-muted); margin: 22px 0 6px; font-weight: 600; }
+.month-title:first-child { margin-top: 0; }
+.more-btn {
+  display: inline-block; margin-top: 20px; padding: 8px 20px;
+  border: 1px solid var(--line); border-radius: 20px; background: var(--surface);
+  color: var(--primary); font-size: 13.5px; cursor: pointer; font-family: var(--sans);
+}
+.more-btn:hover { border-color: var(--primary); }
+.section-head .section-total { font-size: 13px; color: var(--ink-muted); }
+@media (max-width: 720px) {
+  .filter-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-item { white-space: nowrap; flex: none; padding: 8px 14px; font-size: 13.5px; }
+}
