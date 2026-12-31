@@ -1,0 +1,60 @@
+{
+  "site": {
+    "name": "与AI共进",
+    "description": "AI 持续发展与人类关系的深度思考与软件工程实践",
+    "homeLimit": 5,
+    "listLimit": 20,
+    "canonical": {
+      "githubPages": "https://viccom.github.io/",
+      "githubRepo": "viccom/viccom.github.io",
+      "githubBranch": "master",
+      "workbuddy": "https://software-engineering-2y.app.workbuddy.host/?sharecode=6TPJQFEJOM"
+    }
+  },
+  "categories": [
+    { "key": "se3", "name": "软件工程 3.0", "count": 4 },
+    { "key": "se", "name": "软件工程", "count": 1 }
+  ],
+  "posts": [
+    {
+      "slug": "addy-osmani-two-years",
+      "title": "Addy Osmani：软件工程的未来两年",
+      "date": "2026-12-31",
+      "category": "se",
+      "minutes": 16,
+      "summary": "五个关键问题、两种截然不同的情景，以及面向初级与高级开发者的行动指南。"
+    },
+    {
+      "slug": "se3-foundations-4-learning-theory",
+      "title": "软件工程3.0的理论基础 (4)——学习理论",
+      "date": "2026-03-17",
+      "category": "se3",
+      "minutes": 7,
+      "summary": "机器学习、RLHF、强化学习与分布式认知：软件工程3.0能力增长的动力引擎。"
+    },
+    {
+      "slug": "se3-foundations-3-complexity-science",
+      "title": "软件工程3.0的理论基础 (3)——复杂性科学",
+      "date": "2026-03-12",
+      "category": "se3",
+      "minutes": 6,
+      "summary": "软件是复杂自适应系统：从控制步骤转向培育涌现，从规避风险转向设计反脆弱。"
+    },
+    {
+      "slug": "se3-foundations-2-cybernetics",
+      "title": "软件工程3.0的理论基础 (2)——控制论",
+      "date": "2026-03-10",
+      "category": "se3",
+      "minutes": 6,
+      "summary": "从一阶到二阶控制：多级反馈闭环为何是软件工程3.0质量的结构性保证。"
+    },
+    {
+      "slug": "se3-foundations-1-information-theory",
+      "title": "软件工程3.0的理论基础 (1)——信息论",
+      "date": "2026-03-05",
+      "category": "se3",
+      "minutes": 7,
+      "summary": "软件工程本质是一场持续的降熵过程：信息论如何解释意图转化、知识图谱与智能体决策。"
+    }
+  ]
+}
